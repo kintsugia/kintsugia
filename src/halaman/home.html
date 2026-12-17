@@ -1,0 +1,50 @@
+<main id="track" tabindex="-1">
+  <div class="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <section id="hero" aria-label="{{hero.label}}">
+      <div id="daun" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <img id="still" src="/aset/fallback.webp" width="720" height="700" fetchpriority="high" alt="{{hero.alt}}">
+      <h1><img id="word" src="/aset/almost.webp" width="900" height="274" alt="{{hero.word}}"></h1>
+      <p class="sub" data-t="hero.sub"></p>
+      <a id="see" href="#papan" data-t="hero.see"></a>
+      <p id="gulir" aria-hidden="true"><span data-t="hero.scroll"></span><i></i></p>
+    </section>
+    <div class="grab" id="grab" aria-hidden="true" hidden><span data-t="board.grab"></span></div>
+    <div class="grab" id="grabUnfit" aria-hidden="true" hidden><span><b data-t="board.unfit"></b><small data-t="board.unfitNote"></small></span></div>
+    <section id="papan" aria-labelledby="title">
+      <div id="head">
+        <div class="say">
+          <h2 id="title" tabindex="-1">
+            <span class="vh" data-t="board.tagline"></span>
+            <picture id="tulis" aria-hidden="true"><source media="(max-width:760px)" srcset="/aset/tagline-2.webp" width="1060" height="361"><img src="/aset/tagline.webp" width="1500" height="178" alt=""></picture>
+            <canvas id="kuas" aria-hidden="true" hidden></canvas>
+          </h2>
+          <p class="sub" aria-hidden="true" data-t="board.sub"></p>
+        </div>
+        <div class="note">
+          <p class="how" data-t="board.how"></p>
+          <p class="sim"><b data-t="board.sim"></b><span data-t="board.simText"></span></p>
+          {{{strip}}}
+        </div>
+      </div>
+      <img id="papanStill" src="/aset/papan-diam.webp" width="1440" height="695" loading="lazy" alt="{{board.alt}}">
+      <p class="nogl" data-t="board.nogl"></p>
+      <div id="foot">
+        <p id="status" role="status"></p>
+        <div class="acts">
+          <a id="guessCta" class="main cta-guess" href="/app/" data-t="board.guess" hidden></a>
+          <button id="try" type="button" data-t="board.try" hidden></button>
+          <button id="watch" class="main" type="button" data-t="board.watch" hidden></button>
+          <button id="set" class="main" type="button" data-t="board.set" hidden></button>
+          <button id="next" class="main" type="button" data-t="board.next" hidden></button>
+          <button id="leave" type="button" data-t="board.leave" hidden></button>
+          <button id="retry" type="button" data-t="board.retry" hidden></button>
+        </div>
+      </div>
+    </section>
+    <footer id="cap"><p data-t="credit"></p><button id="toggle" type="button" hidden></button></footer>
+  </div>
+</main>
+<script src="/js/intro.js"></script>
+<link rel="modulepreload" id="scene" href="/js/home.js">
+<script src="/js/pulang.js"></script>

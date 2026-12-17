@@ -1,0 +1,282 @@
+@font-face{font-family:"Alegreya Sans";src:url(/aset/alegreya-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell French Canon";src:url(/aset/im-fell-french-canon-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel ko Head";src:url(/aset/huruf/ko-judul.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel ko Text";src:url(/aset/huruf/ko-isi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel ja Head";src:url(/aset/huruf/ja-judul.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel ja Text";src:url(/aset/huruf/ja-isi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel zh-hk Head";src:url(/aset/huruf/zh-hk-judul.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel zh-hk Text";src:url(/aset/huruf/zh-hk-isi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel vi Head";src:url(/aset/huruf/vi-judul.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel vi Text";src:url(/aset/huruf/vi-isi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panel Names";src:url(/aset/huruf/nama-ko.woff2) format("woff2");font-display:swap;unicode-range:U+AC00-D7A3}
+@font-face{font-family:"Panel Names";src:url(/aset/huruf/nama-ja.woff2) format("woff2");font-display:swap;unicode-range:U+65E5,U+672C,U+8A9E}
+@font-face{font-family:"Panel Names";src:url(/aset/huruf/nama-zh-hk.woff2) format("woff2");font-display:swap;unicode-range:U+7E41,U+9AD4,U+4E2D,U+6587}
+@font-face{font-family:"Panel Names";src:url(/aset/huruf/nama-vi.woff2) format("woff2");font-display:swap;unicode-range:U+20,U+54,U+56,U+67,U+69,U+6E,U+74,U+1EBF,U+1EC7}
+:root{--head:"IM Fell French Canon",Georgia,serif;--text:"Alegreya Sans","Segoe UI",sans-serif;--lacquer:#17110F;--deep:#110C0B;--bone:#E9E1D3;--bone-dim:#B9AC97;--quiet:#9A8F7E;--line:#4A3B2E;--edge:48px;--bar:64px}
+/* Each language brings its own letters. Latin words inside Korean, Japanese and Chinese keep the faces of the site. */
+[lang]{font-family:var(--text)}
+[lang=en]{--head:"IM Fell French Canon",Georgia,serif;--text:"Alegreya Sans","Segoe UI",sans-serif}
+[lang=ko]{--head:"IM Fell French Canon","Panel ko Head",Batang,serif;--text:"Alegreya Sans","Panel ko Text","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+[lang=ja]{--head:"IM Fell French Canon","Panel ja Head","Yu Mincho",serif;--text:"Alegreya Sans","Panel ja Text","Yu Gothic",sans-serif;word-break:auto-phrase;line-break:strict}
+[lang=zh-HK]{--head:"IM Fell French Canon","Panel zh-hk Head",PMingLiU,serif;--text:"Alegreya Sans","Panel zh-hk Text","Microsoft JhengHei",sans-serif;line-break:strict}
+[lang=vi]{--head:"Panel vi Head",Georgia,serif;--text:"Panel vi Text","Segoe UI",sans-serif}
+:root:is([lang=ko],[lang=ja],[lang=zh-HK]) body{font-size:1rem;line-height:1.75;font-variant-numeric:lining-nums}
+:root:is([lang=ko],[lang=ja],[lang=zh-HK]) :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
+*{box-sizing:border-box}
+html{background:var(--deep);color:var(--bone);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 24px)}
+body{margin:0;background:var(--lacquer);font:400 1.0625rem/1.55 var(--text)}
+p,h1,h2,h3,ul,ol,dl,dd,figure{margin:0}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration-color:var(--quiet);text-underline-offset:.28em}
+a:hover{text-decoration-color:currentColor}
+a:active{color:var(--bone-dim)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.h,h1,h2,h3,.docs dt,.book caption{font-family:var(--head)}
+h1,h2,h3{font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:9;padding:12px 16px;background:var(--bone);color:var(--lacquer)}
+.skip:focus{top:10px}
+
+/* Header: it stands still while panels fold */
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:0 calc(var(--edge) - 10px);background:var(--lacquer);view-transition-name:bar}
+#bar a,.lang summary,#wallet{display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none}
+#bar img{display:block;width:196px;height:auto}
+#bar nav{position:relative;display:flex;align-items:center;gap:12px}
+#bar nav a,.lang summary,#wallet,.out a{color:var(--bone-dim);text-underline-offset:.5em}
+#bar nav a:hover,.lang summary:hover,#wallet:hover,.out a:hover{color:var(--bone);text-decoration:underline;text-decoration-color:var(--quiet)}
+#bar nav a:active,.out a:active{color:var(--quiet)}
+#bar nav>a[aria-current]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--bone)}
+.out{display:flex}
+.out a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0}
+#wallet{gap:8px;border:1px solid var(--line);background:none;margin-left:2px;white-space:nowrap}
+#wallet:hover{border-color:var(--quiet);text-decoration:none}
+#wallet.on{color:var(--bone)}#wallet.on span{font-variant-numeric:lining-nums tabular-nums}
+#wallet.odd{border-color:var(--bone)}#wallet.odd::after{content:"!";font-size:1.125rem}
+
+/* Dialogs: the wallet and a coin. One flat leaf in front of the page */
+dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:26px 26px 18px;overflow-y:auto;border:1px solid var(--quiet);border-radius:0;background:linear-gradient(90deg,#2b201b,#1c1512);color:var(--bone);overscroll-behavior:contain}
+dialog::backdrop{background:#0b0706d9}
+dialog[open]{animation:leaf-in .28s cubic-bezier(.2,.7,.2,1);transform-origin:0 50%}
+@keyframes leaf-in{from{transform:perspective(1200px) rotateY(18deg);opacity:0}}
+dialog h2{font-size:1.75rem;line-height:1.15}
+dialog h2+p{margin-top:8px}
+.plainly{min-height:44px;padding:0 16px;border:1px solid var(--quiet);background:none}
+.plainly:hover{border-color:var(--bone)}.plainly:active{color:var(--bone-dim)}.plainly:disabled{cursor:not-allowed;color:var(--bone-dim);border-color:var(--line)}
+.coin-ways{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:20px}.coin-ways a{display:inline-flex;align-items:center;min-height:44px}
+.wallet-box ul{margin:18px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}.wallet-box li{border-top:1px solid var(--line)}
+.wallets button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 4px;border:0;background:none;text-align:left;font-size:1.125rem}
+.wallets button:hover{background:#ffffff0a}.wallets button:disabled{cursor:progress;color:var(--bone-dim)}.wallets img{display:block;width:28px;height:28px}
+.nets li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:10px 0}
+.nets b{display:block;font-weight:400}.nets .dim{display:block;font-size:.9375rem;line-height:1.35}.nets .here{flex:none;font-size:.9375rem}.nets .on b{text-decoration:underline;text-underline-offset:.35em;text-decoration-color:var(--quiet)}
+.wallet-box ul+p,.wallet-box p+.nets{margin-top:16px}.who code{font:inherit;overflow-wrap:anywhere}.who{margin-top:10px}.warn{margin-top:14px;padding:10px 12px;border:1px solid var(--bone)}
+.said{margin-top:14px}.said:empty{display:none}
+
+/* Languages: five panels of a small screen, unfolding from the header */
+#bar .folds a:nth-child(2){--i:1}#bar .folds a:nth-child(3){--i:2}#bar .folds a:nth-child(4){--i:3}#bar .folds a:nth-child(5){--i:4}
+.lang summary{list-style:none;cursor:pointer;min-width:44px;justify-content:center;gap:7px}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:13px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 1px,#0000 1px 4px),linear-gradient(currentColor,currentColor) 0 0/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.folds{position:absolute;right:0;top:calc(100% + 6px);display:flex;perspective:900px;filter:drop-shadow(0 18px 26px #0009)}
+#bar .folds a{width:78px;height:168px;padding:0;justify-content:center;color:var(--bone-dim);background:linear-gradient(90deg,#2b201b,#1c1512);border:1px solid var(--line);border-left-width:0;transform-origin:0 50%;animation:unfold .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 38ms)}
+#bar .folds a:nth-child(even){background:linear-gradient(90deg,#14100e,#211915)}
+#bar .folds a:first-child{border-left-width:1px}
+#bar .folds a span{writing-mode:vertical-rl;font:400 1.125rem/1.2 "Panel Names","Alegreya Sans",sans-serif;letter-spacing:.04em}
+#bar .folds a:is(:lang(en),:lang(vi)) span{transform:rotate(180deg)}
+#bar .folds a:hover{color:var(--bone);text-decoration:none;background:#33261f}
+#bar .folds a[aria-current]{color:var(--lacquer);background:var(--bone)}
+#bar .folds a:focus-visible{z-index:1;outline-offset:-5px}
+#bar .folds a[aria-current]:focus-visible{outline-color:var(--lacquer)}
+@keyframes unfold{from{transform:rotateY(88deg);filter:brightness(.3)}}
+.state{display:inline-block;font-size:.875rem;line-height:1.3;letter-spacing:.06em;color:var(--bone);border:1px solid var(--quiet);padding:3px 7px;white-space:nowrap}
+
+/* Two neighbouring panels share one hinge. It crosses the window while both fold toward it, then lie flat. */
+@view-transition{navigation:auto}
+::view-transition{background:var(--deep)}
+::view-transition-group(root){animation:none}
+::view-transition-image-pair(root){isolation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;backface-visibility:hidden;animation-duration:var(--fold,560ms);animation-fill-mode:both;animation-timing-function:cubic-bezier(.45,.05,.2,1),linear,linear}
+::view-transition-group(bar){animation:none}
+::view-transition-old(bar){display:none}
+::view-transition-new(bar){animation:none}
+:root{--fold:560ms;--bend:42deg}
+html:active-view-transition-type(ahead)::view-transition-old(root){transform-origin:100% 46%;animation-name:go-left,fold-a,into-shade}
+html:active-view-transition-type(ahead)::view-transition-new(root){transform-origin:0 46%;animation-name:from-right,fold-b,into-light}
+html:active-view-transition-type(back)::view-transition-old(root){transform-origin:0 46%;animation-name:go-right,fold-b,out-of-light}
+html:active-view-transition-type(back)::view-transition-new(root){transform-origin:100% 46%;animation-name:from-left,fold-a,out-of-shade}
+@keyframes go-left{to{translate:-100% 0}}
+@keyframes go-right{to{translate:100% 0}}
+@keyframes from-right{from{translate:100% 0}}
+@keyframes from-left{from{translate:-100% 0}}
+@keyframes fold-a{0%,100%{transform:perspective(170vw) rotateY(0deg)}46%{transform:perspective(170vw) rotateY(var(--bend))}}
+@keyframes fold-b{0%,100%{transform:perspective(170vw) rotateY(0deg)}46%{transform:perspective(170vw) rotateY(calc(var(--bend) * -1))}}
+/* Light comes from the left: the panel facing right falls into shade, the one facing left catches it */
+@keyframes into-shade{50%,100%{filter:brightness(.34)}}
+@keyframes out-of-shade{0%,45%{filter:brightness(.34)}}
+@keyframes into-light{0%{filter:brightness(.6)}55%{filter:brightness(1.22)}}
+@keyframes out-of-light{50%{filter:brightness(1.22)}100%{filter:brightness(.6)}}
+
+/* Text pages: one panel with its hinges, reading column beside a short index */
+.page{position:relative;max-width:1180px;margin:0 auto;padding:56px var(--edge) 96px}
+.page h1{font-size:clamp(2.5rem,1.6rem + 3.4vw,4.5rem);line-height:1.04;max-width:16ch}
+.page h2{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.375rem);line-height:1.14}
+.page h3{font-size:1.375rem;line-height:1.25}
+.lead{font-size:1.3125rem;line-height:1.45;max-width:46ch;color:var(--bone)}
+.prose p{max-width:64ch}
+.prose p+p{margin-top:14px}
+.dim{color:var(--bone-dim)}
+.foot{border-top:1px solid var(--line);padding:22px var(--edge) 30px;display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;align-items:center;font-size:.9375rem;color:var(--bone-dim)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+
+.docs-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:end;margin-bottom:72px}
+.docs{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 72px}
+.index{position:sticky;top:calc(var(--bar) + 24px);align-self:start}
+.index ul{list-style:none;padding:0}
+.index a{display:flex;align-items:center;min-height:44px;color:var(--bone-dim);text-decoration:none}
+.index a[aria-current]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--bone);text-underline-offset:.5em}
+.index a:hover{color:var(--bone);text-decoration:underline;text-decoration-color:var(--quiet)}
+.docs section+section{margin-top:72px}
+.docs section>h2{margin-bottom:18px}
+.docs section>h2:focus{outline:0}
+.docs section>h2:focus-visible{outline:2px solid var(--bone)}
+.docs dl{margin-top:26px;border-top:1px solid var(--line)}
+.docs dl>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.docs dt{font-size:1.25rem;line-height:1.3}
+.docs dd{max-width:58ch;color:var(--bone-dim)}
+.docs dd b{font-weight:400;color:var(--bone)}
+.docs .labels dt{font:inherit}
+.docs figure{margin:28px 0 32px}
+.docs figure img{display:block;width:100%;height:auto}
+.docs figcaption{margin-top:10px;font-size:.9375rem;color:var(--bone-dim)}
+.docs .sub-h{margin-top:34px}
+.docs .sub-h+p{margin-top:8px}
+.ask h3{margin-top:28px}
+.ask h3+p{margin-top:6px;color:var(--bone-dim)}
+
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px 72px;align-items:center}
+.place .lead{margin-top:20px}
+.slot{position:relative;display:grid;place-items:center}
+.slot svg{display:block;width:100%;height:auto;max-height:52svh}
+.slot p{position:absolute;text-align:center;font-size:1.125rem;color:var(--bone)}
+.book{width:100%;margin-top:64px;border-collapse:collapse;text-align:left}
+.book caption{text-align:left;margin-bottom:14px;font-size:1.75rem;line-height:1.2}
+.book th,.book td{padding:16px 20px 16px 0;border-top:1px solid var(--line);font-weight:400;vertical-align:baseline}
+.book tr:last-child>*{border-bottom:1px solid var(--line)}
+.book thead th{font-size:.9375rem;color:var(--bone-dim);border-top:0;padding:0 20px 8px 0}
+.book td{color:var(--bone-dim)}
+.book td:nth-child(2){color:var(--bone)}
+.after{margin-top:16px}
+.after:empty{display:none}
+.book code{font:inherit;overflow-wrap:anywhere;color:var(--bone)}
+.copy{min-height:44px;padding:0 8px;border:0;background:none;color:var(--bone-dim);text-decoration:underline;text-decoration-color:var(--quiet);text-underline-offset:.28em}
+.copy:hover{color:var(--bone)}
+@media (max-width:700px){.copy{padding-left:0}}
+.copy:active{color:var(--quiet)}
+.care{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px}
+.care h2{margin-bottom:14px}
+.care li{padding:7px 0;max-width:52ch}
+.care ul,.care ol{padding-left:1.2em}
+.lost{min-height:calc(100svh - var(--bar));align-content:center}
+.lost .ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.lost .ways a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--quiet);text-decoration:none}
+.lost .ways a:hover{border-color:var(--bone)}
+.lost .ways a:first-child{background:var(--bone);border-color:var(--bone);color:var(--lacquer)}
+.lost .ways a:first-child:hover{background:#fff8ea}
+
+/* The closed page: the same screen, shut */
+.shut{display:flex;width:min(264px,70vw);height:170px;margin-bottom:44px}
+.shut~h1{margin-bottom:.35em}
+.shut i{flex:1;background:linear-gradient(90deg,#2b201b,#1c1512);border:1px solid var(--line);margin-left:-1px;transform:skewY(5deg)}
+.shut i:nth-child(even){background:linear-gradient(90deg,#14100e,#211915);transform:skewY(-5deg)}
+.note-owner{margin-top:22px;max-width:56ch;color:var(--bone-dim)}
+
+@media (max-width:980px){
+  .docs{grid-template-columns:1fr}.index{position:static;margin-bottom:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+  .index ul{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .docs-top{grid-template-columns:1fr;margin-bottom:40px}
+  .place{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px 40px}
+}
+/* Between a phone and a desk the purse stands alone; its name stays for screen readers */
+@media (max-width:1000px){#wallet{justify-content:center;width:44px;padding:0}#wallet span{display:none}#wallet.on{background:var(--bone);color:var(--lacquer)}}
+@media (max-width:760px){
+  :root{--edge:20px;--bar:54px;--fold:360ms;--bend:26deg}
+  #bar{padding:0 10px}
+  /* Only the mark: the header also has to hold the languages */
+  #logo{width:46px;overflow:hidden;justify-content:flex-start}
+  #bar img{width:196px;max-width:none}
+  #bar nav{gap:2px}
+  #bar .out{display:none}
+  #bar nav>a{padding:0 6px}
+  #wallet{margin-left:0}
+  .lang summary{padding:0 4px}
+  dialog{padding:20px 18px 14px}
+  .folds{position:fixed;left:10px;right:10px;top:calc(var(--bar) + 4px)}
+  #bar .folds a{flex:1 1 0;width:auto}
+  .page{padding-top:32px;padding-bottom:64px}
+  .lead{font-size:1.1875rem}
+  .docs section+section{margin-top:52px}
+  .docs dl>div{grid-template-columns:1fr}
+  .place,.care{grid-template-columns:1fr}
+  .slot svg{max-height:38svh}
+  .book,.care{margin-top:48px}
+  .book thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .book tr{display:block;border-top:1px solid var(--line);padding:14px 0}
+  .book th,.book td,.book tr:last-child>*{display:block;border:0;padding:2px 0}
+  .book tr:last-child{border-bottom:1px solid var(--line)}
+  .lost{align-content:start}
+}
+/* The narrowest phones: smaller words, and the language button gives up its small drawing */
+@media (max-width:400px){#bar{padding:0 6px}#logo{width:42px}#bar a#logo{padding:0 4px}#bar nav{gap:0}#bar nav>a{padding:0 5px;font-size:1rem}}
+@media (max-width:360px){#bar{padding:0 4px}#logo{width:36px}#bar nav>a{padding:0 4px;font-size:.875rem}.lang summary{font-size:.875rem;min-width:40px;padding:0 2px}.lang summary::after{display:none}#wallet{width:40px}}
+@media (prefers-reduced-motion:reduce){#bar .folds a,dialog[open]{animation:none}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Addresses are compared letter by letter, so their digits stand level and equal */
+[data-address],.strip a,td code{font-variant-numeric:lining-nums tabular-nums}
+
+/* ---- Inner pages ambient atmosphere (App, Behind, Docs, Contracts) ---- */
+:root{--gold:#D9A441;--gold-bright:#F2CE7A;--gold-dim:#8F6722}
+body.inner{position:relative;background:radial-gradient(64% 58% at 50% 0%,#211814 0%,var(--lacquer) 58%,var(--deep) 100%)}
+/* Subtle lacquer paper grain: static procedural SVG turbulence at very low opacity, preserving full text contrast */
+body.inner::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.042;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:180px 180px}
+#ambientDust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#seamLight{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(217,164,65,.11) 0%,rgba(217,164,65,.035) 36%,rgba(23,17,15,0) 70%);will-change:transform,opacity}
+#seamLight::after{content:"";position:absolute;left:50%;top:18%;bottom:18%;width:1px;background:linear-gradient(180deg,transparent,rgba(242,206,122,.22),transparent)}
+.byobu-hinge-glint{position:fixed;inset:0;z-index:6;pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(217,164,65,.06) 48%,rgba(242,206,122,.16) 50%,rgba(217,164,65,.04) 53%,transparent 100%);will-change:transform,opacity}
+body.inner main,body.inner .foot{position:relative;z-index:1}
+.foot-motion{min-height:44px;min-width:44px;padding:0 6px;border:0;background:none;color:var(--bone-dim);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.32em}
+.foot-motion:hover{color:var(--bone);text-decoration-color:currentColor}
+.foot-motion:active{color:var(--quiet)}
+
+/* Docs: parallax piece silhouettes, gold section lines, sliding left index marker */
+body.page-docs #isi{overflow-x:clip}
+.docs-silhouettes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.doc-sil{position:absolute;display:block;opacity:.22;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));will-change:transform}
+.doc-sil svg{display:block;width:100%;height:auto}
+.doc-sil-1{right:-48px;top:90px;width:min(340px,36vw)}
+.doc-sil-2{right:-62px;top:43%;width:min(380px,40vw)}
+.doc-sil-3{right:-36px;top:76%;width:min(310px,34vw)}
+.docs-top,.docs{position:relative;z-index:1}
+.docs section{position:relative}
+.docs .seam-rule{display:block;height:1px;width:100%;margin-bottom:22px;transform-origin:0 50%;background:linear-gradient(90deg,var(--gold-bright) 0%,var(--gold) 28%,rgba(217,164,65,.28) 72%,transparent 100%)}
+.docs .index ul{position:relative;padding-left:16px;border-left:1px solid var(--line)}
+.docs .index .index-marker{position:absolute;left:-1.5px;top:0;width:2px;height:26px;background:linear-gradient(180deg,var(--gold-bright),var(--gold));box-shadow:0 0 10px rgba(217,164,65,.38);pointer-events:none;opacity:0;will-change:transform,height}
+@media(max-width:980px){
+  .docs .index ul{padding-left:0;border-left:0}
+  .docs .index .index-marker{display:none}
+  .doc-sil{opacity:.11}
+  .doc-sil-1{right:-28px;width:190px}.doc-sil-2{right:-36px;width:210px}.doc-sil-3{right:-24px;width:180px}
+}
+
+/* Contracts: museum-label plaque rows with gold sweep on hover/focus */
+body.page-contracts .slot svg path{transition:stroke .4s ease,filter .4s ease}
+body.page-contracts .slot:hover svg path{stroke:var(--gold);filter:drop-shadow(0 0 12px rgba(217,164,65,.24))}
+body.page-contracts .book tbody tr{--sweep:-110%;position:relative;background:linear-gradient(108deg,transparent calc(var(--sweep) - 18%),rgba(217,164,65,.09) var(--sweep),rgba(242,206,122,.16) calc(var(--sweep) + 4%),rgba(217,164,65,.05) calc(var(--sweep) + 12%),transparent calc(var(--sweep) + 28%));transition:background-color .3s ease}
+body.page-contracts .book tbody tr:hover,body.page-contracts .book tbody tr:focus-within{background-color:rgba(217,164,65,.045)}
+body.page-contracts .book tbody tr:hover th,body.page-contracts .book tbody tr:focus-within th{color:var(--gold-bright)}
+body.page-contracts .book tbody tr:hover>*{border-top-color:rgba(217,164,65,.55)}
+
+@media(prefers-reduced-motion:reduce){
+  #seamLight,.byobu-hinge-glint{display:none!important}
+  .docs .seam-rule{transform:none!important}
+  body.page-contracts .book tbody tr{background:none!important}
+}

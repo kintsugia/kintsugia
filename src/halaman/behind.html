@@ -1,0 +1,27 @@
+<main id="isi" class="page behind" tabindex="-1">
+  <div class="behind-top">
+    <h1 data-t="behind.h1"></h1>
+    <p class="lead" data-t="behind.lead"></p>
+  </div>
+  <section class="edge" aria-labelledby="coins">
+    <div class="edge-say"><h2 id="coins" data-t="behind.coins"></h2><p data-t="behind.coinsText"></p></div>
+    <ul id="leaves" aria-busy="true"><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li></ul>
+    <p id="read" role="status"></p>
+    <p class="dim rule" data-t="behind.rule"></p>
+  </section>
+  <section class="ledger" aria-labelledby="receipts">
+    <div><h2 id="receipts" data-t="behind.receipts"></h2><p><span class="state" id="rstate">PLANNED</span></p><p class="dim" data-t="behind.receiptsText"></p><p id="rnote" role="status"></p></div>
+    <table class="book"><thead><tr><th scope="col" data-t="behind.c1"></th><th scope="col" data-t="behind.c2"></th><th scope="col" data-t="behind.c3"></th><th scope="col" data-t="behind.c4"></th></tr></thead>
+      <tbody id="book"><tr><td colspan="4" data-t="behind.none"></td></tr></tbody></table>
+  </section>
+  <div class="pair">
+    <section aria-labelledby="guess"><h2 id="guess" data-t="behind.guess"></h2><p><span class="state">{{{plan}}}</span></p><p data-t="guess.p"></p><p data-t="behind.{{{guessMore}}}"></p></section>
+    <section aria-labelledby="season"><h2 id="season" data-t="behind.season"></h2><p><span class="state" id="sstate">PLANNED</span></p><p data-t="epoch.season"></p><dl id="draw" hidden></dl></section>
+  </div>
+  <section class="asking" aria-labelledby="askh">
+    <div><h2 id="askh" data-t="ask.h"></h2><!--ask--><p class="dim" data-t="ask.p"></p><!--/ask--></div>
+<!--ask-->    <form id="ask"><label for="q" data-t="ask.label"></label><div class="line"><input id="q" name="q" maxlength="300" autocomplete="off" required><button type="submit" data-t="ask.send"></button></div><p id="answer" role="status"></p></form>
+<!--/ask--><!--noask-->    <p class="lead" id="askOff" data-t="ask.off"></p>
+<!--/noask-->  </section>
+</main>
+<script type="module" src="/js/behind.js"></script>

@@ -1,0 +1,23 @@
+/* The back of the screen: five leaves for the coins (koin.css), then a ledger, then plain words. No gold, nothing to buy. */
+.behind-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:end}
+.behind section>h2,.behind section h2{margin-bottom:12px}
+.ledger{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px;margin-top:88px}
+.ledger .state{margin-bottom:10px}
+.ledger .book{margin:0}
+.ledger tbody td{padding:34px 0;color:var(--bone)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;margin-top:80px}
+.pair p+p{margin-top:12px}
+@media(max-width:980px){.behind-top,.ledger{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .ledger,.pair{margin-top:56px}.pair{grid-template-columns:minmax(0,1fr)}
+  .ledger .book thead{position:static;width:auto;height:auto;clip-path:none}.ledger .book thead tr{display:flex;gap:18px;border:0;padding:0}.ledger .book thead th{padding:0 0 8px}
+  .ledger tbody td{padding:16px 0}
+}
+@media(min-width:900px){.behind h1{white-space:nowrap}}      /* one line in every language, also before the font arrives */
+#rnote:empty{display:none}#rnote{margin-top:12px}
+#book small{display:block;font-size:.9375rem;line-height:1.4;color:var(--bone-dim)}#book tr+tr td{border-top:1px solid var(--line)}#book:has(tr+tr) td{padding:14px 12px 14px 0;vertical-align:top}#book a{display:inline-flex;min-height:44px;margin:-10px 0;align-items:center}
+#draw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:20px 0 0;font-size:1rem}#draw[hidden]{display:none}#draw dt{color:var(--bone-dim)}#draw dd{margin:0;overflow-wrap:anywhere}
+#book,#draw{font-variant-numeric:lining-nums tabular-nums}
+/* Four short columns still fit a phone, so a filled ledger stays a table there */
+@media(max-width:760px){.book:has(#book tr+tr){display:table;width:100%}.book:has(#book tr+tr) thead{display:table-header-group}.book:has(#book tr+tr) tbody{display:table-row-group}.book:has(#book tr+tr) tr{display:table-row}.book:has(#book tr+tr) :is(th,td){display:table-cell;width:auto;padding:12px 10px 12px 0;vertical-align:top}.book:has(#book tr+tr) td{border:0;border-top:1px solid var(--line)}}
+#book td:last-child:not([colspan]){white-space:nowrap}

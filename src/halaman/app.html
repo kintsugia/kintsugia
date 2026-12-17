@@ -1,0 +1,56 @@
+<main id="isi" class="app" tabindex="-1">
+  <section class="turn" aria-labelledby="which">
+    <div class="turn-say">
+      <h1 id="which">Which piece comes next?</h1>
+      <p class="lead" id="lead">Tap an outlined place on the board. A rehearsal guess is free, needs no wallet and wins no real prize.</p>
+    </div>
+    <div class="clock">
+      <p class="clock-top"><span class="state" id="label">PLANNED</span> <span id="epoch">Reading the board.</span></p>
+      <p id="digits" aria-hidden="true" hidden></p>
+      <p id="when" role="status"></p>
+    </div>
+    <div class="screen" id="screen">
+      {{{board}}}
+      <div class="leaves-shut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="side">
+      <form id="guess" hidden>
+        <fieldset><legend>Open places</legend><div id="places"></div></fieldset>
+        <button type="submit" class="press" id="press" disabled>Choose a place</button>
+      </form>
+      <div id="mine" hidden></div>
+      <p id="say" role="status"></p>
+      <p id="past" hidden></p>
+      <p id="elsewhere" hidden><a href="/#papan">Watch a season as a preview</a></p>
+    </div>
+  </section>
+
+  <section class="register" aria-labelledby="receipts">
+    <div class="register-say"><h2 id="receipts" data-t="behind.receipts"></h2><p class="dim">The keeper writes one for each epoch. This site recomputes every hash before it shows a line.</p><p id="rnote" role="status"></p></div>
+    <ol id="rows"><li class="none">Reading the receipts.</li></ol>
+  </section>
+
+  <section class="edge" aria-labelledby="coins">
+    <div class="edge-say"><h2 id="coins" data-t="behind.coins"></h2><p data-t="behind.coinsText"></p></div>
+    <ul id="leaves" aria-busy="true"><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li><li class="puzzle-piece blank"></li></ul>
+    <p id="read" role="status"></p>
+    <p class="dim rule" data-t="behind.rule"></p>
+  </section>
+
+  <section class="claiming" aria-labelledby="claimh">
+    <div><h2 id="claimh">The test claim</h2><p><span class="state" id="clabel">PLANNED</span></p></div>
+    <div class="claim-body">
+      <p>A gift turn buys test shares and opens a claim for the addresses on its list. The shares are worthless. What you can try here is the path: join the list, wait for a gift turn, claim with your own wallet.</p>
+      <p id="csay" role="status"></p>
+      <ul id="gifts" hidden></ul>
+      <button type="button" class="press" id="cgo" hidden></button>
+    </div>
+  </section>
+
+  <section class="asking" aria-labelledby="askh">
+    <div><h2 id="askh" data-t="ask.h"></h2><!--ask--><p class="dim" data-t="ask.p"></p><!--/ask--></div>
+<!--ask-->    <form id="ask"><label for="q" data-t="ask.label"></label><div class="line"><input id="q" name="q" maxlength="300" autocomplete="off" required><button type="submit" data-t="ask.send"></button></div><p id="answer" role="status"></p></form>
+<!--/ask--><!--noask-->    <p class="lead" id="askOff" data-t="ask.off"></p>
+<!--/noask-->  </section>
+</main>
+<script type="module" src="/js/app.js"></script>

@@ -1,0 +1,81 @@
+<main id="isi" class="page" tabindex="-1">
+  {{{docsSilhouettes}}}
+  <div class="docs-top">
+    <h1 data-t="docs.h1"></h1>
+    <p class="lead" data-t="docs.lead"></p>
+  </div>
+  <div class="docs">
+    <nav class="index" aria-label="{{docs.nav}}">
+      <ul>
+        <li><a href="#today" data-t="docs.today"></a></li>
+        <li><a href="#epoch" data-t="docs.epoch"></a></li>
+        <li><a href="#guess" data-t="docs.guess"></a></li>
+        <li><a href="#unfit" data-t="docs.unfit"></a></li>
+        <li><a href="#picture" data-t="docs.picture"></a></li>
+        <li><a href="#questions" data-t="docs.questions"></a></li>
+      </ul>
+    </nav>
+    <div class="prose">
+      <section id="today">
+        <span class="seam-rule" aria-hidden="true"></span>
+        <h2 tabindex="-1" data-t="docs.today"></h2>
+        <p data-t="today.p"></p>
+        <p data-t="today.real"></p>
+        <dl class="labels">
+          <!--test--><div><dt><span class="state">TESTNET</span></dt><dd data-t="today.test"></dd></div><!--/test-->
+          <div><dt><span class="state">SIMULATION</span></dt><dd data-t="today.sim"></dd></div>
+          <div><dt><span class="state">PLANNED</span></dt><dd data-t="today.plan"></dd></div>
+        </dl>
+      </section>
+      <section id="epoch">
+        <span class="seam-rule" aria-hidden="true"></span>
+        <h2 tabindex="-1" data-t="docs.epoch"></h2>
+        <p><span class="state">{{{plan}}}</span></p>
+        <p data-t="epoch.p1"></p>
+        <p data-t="epoch.p2"></p>
+        <dl>
+          <div><dt lang="en">Stock</dt><dd data-t="epoch.stock"></dd></div>
+          <div><dt lang="en">Burn</dt><dd data-t="epoch.burn"></dd></div>
+          <div><dt lang="en">Gift</dt><dd data-t="epoch.gift"></dd></div>
+          <div><dt lang="en">Quiet</dt><dd data-t="epoch.quiet"></dd></div>
+        </dl>
+        <h3 class="sub-h" data-t="behind.season"></h3>
+        <p data-t="epoch.season"></p>
+        <p class="dim" data-t="season.limit"></p>
+      </section>
+      <section id="guess">
+        <span class="seam-rule" aria-hidden="true"></span>
+        <h2 tabindex="-1" data-t="docs.guess"></h2>
+        <p><span class="state">{{{plan}}}</span></p>
+        <p data-t="guess.p"></p>
+        <!--test--><p data-t="behind.guessTest"></p><!--/test-->
+      </section>
+      <section id="unfit">
+        <span class="seam-rule" aria-hidden="true"></span>
+        <h2 tabindex="-1" data-t="docs.unfit"></h2>
+        <p data-t="unfit.p1"></p>
+        <p data-t="unfit.p2"></p>
+      </section>
+      <section id="picture">
+        <span class="seam-rule" aria-hidden="true"></span>
+        <h2 tabindex="-1" data-t="docs.picture"></h2>
+        <p data-t="picture.p1"></p>
+        <figure>
+          <img src="/aset/musim.webp" width="1440" height="723" loading="lazy" alt="{{picture.alt}}">
+          <figcaption data-t="picture.cap"></figcaption>
+        </figure>
+        <p data-t="picture.p2"></p>
+      </section>
+      <section id="questions" class="ask">
+        <span class="seam-rule" aria-hidden="true"></span>
+        <h2 tabindex="-1" data-t="docs.questions"></h2>
+        <h3 data-t="q1"></h3><p data-t="a1"></p>
+        <h3 data-t="q2"></h3><p data-t="a2"></p>
+        <h3 data-t="q3"></h3><p data-t="a3"></p>
+        <h3 data-t="q4"></h3><p data-t="a4"></p>
+        <h3 data-t="q5"></h3><p data-t="a5"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/js/bab.js" defer></script>

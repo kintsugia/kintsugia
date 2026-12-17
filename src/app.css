@@ -1,0 +1,87 @@
+/* The app: one standing screen with the board on it, then a register, then leaves, then plain words.
+   Gold appears only where two set pieces meet. */
+.app{max-width:1320px;margin:0 auto;padding:36px var(--edge) 96px}
+.app h2{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.375rem);line-height:1.14}
+.turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:24px 48px;align-items:start}
+.turn h1{font-size:clamp(2.375rem,1.5rem + 3vw,4rem);line-height:1.04}
+.turn .lead{margin-top:12px;max-width:52ch}
+.clock{align-self:end}
+.clock-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+/* Large old-style numerals belong to one fact only: the time left, read from the runner */
+#digits{display:flex;margin-top:6px;font:400 4rem/1 var(--head);font-variant-numeric:lining-nums tabular-nums;perspective:400px}
+#digits span{display:inline-block;width:.54em;text-align:center}#digits .colon{width:.3em}
+#when{margin-top:6px;color:var(--bone-dim)}
+.screen{position:relative;border:1px solid var(--line);box-shadow:0 26px 40px -22px #000}
+#board{display:block;width:100%;height:auto;touch-action:manipulation}
+#cut path{fill:#0000;stroke:#5b4939;stroke-width:3;stroke-linejoin:round;transition:fill .18s}
+#cut text{font:400 84px/1 var(--head);text-anchor:middle;dominant-baseline:central;fill:#0000;pointer-events:none}
+#cut .set path{stroke:#0B0706;stroke-width:5}
+#cut .open{cursor:pointer}#cut .open path{fill:#E9E1D31f;stroke:var(--bone);stroke-width:6}#cut .open text{fill:var(--bone)}
+#cut .open:hover path{fill:#E9E1D33d}
+#cut .picked path,#cut .picked:hover path{fill:var(--bone)}#cut .picked text{fill:var(--lacquer)}
+#cut .mine path{fill:#E9E1D3b8;stroke:var(--bone);stroke-width:6}#cut .mine text{fill:var(--lacquer)}
+#gold path{fill:none;stroke:#D9A441;stroke-width:9;stroke-linecap:round;opacity:0;pointer-events:none;filter:drop-shadow(0 0 8px rgba(217,164,65,.42))}
+#gold .on{opacity:1}
+body.diam #gold path{filter:none}
+@media(prefers-reduced-motion:reduce){#gold path{filter:none}}
+.leaves-shut{position:absolute;inset:0;display:flex;perspective:1500px;pointer-events:none}
+.leaves-shut i{flex:1;background:linear-gradient(90deg,#2b201b,#1a1310);box-shadow:inset 1px 0 #4a3b2e}
+.leaves-shut i:nth-child(even){background:linear-gradient(90deg,#120d0b,#221a16)}
+.leaves-shut i:nth-child(odd){transform-origin:0 50%}.leaves-shut i:nth-child(even){transform-origin:100% 50%}
+.opened .leaves-shut{display:none}
+#guess fieldset{margin:0;padding:0;border:0}
+#guess legend{padding:0;color:var(--bone-dim)}
+#places{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
+#places label{position:relative;display:flex;align-items:baseline;gap:10px;min-height:52px;margin:-1px 0 0 -1px;padding:11px 14px;border:1px solid var(--line);cursor:pointer}
+#places label:hover{background:#ffffff0a}
+#places input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+#places b{font:400 1.375rem/1.2 var(--head);font-variant-numeric:lining-nums}
+#places span{font-size:.9375rem;color:var(--bone-dim);white-space:nowrap}
+#places label:has(:checked){z-index:1;background:var(--bone);border-color:var(--bone);color:var(--lacquer)}#places label:has(:checked) span{color:#4a3b2e}
+#places label:has(:focus-visible){z-index:2;outline:2px solid var(--bone);outline-offset:3px}
+.press{min-height:52px;padding:0 24px;border:1px solid var(--bone);background:var(--bone);color:var(--lacquer)}
+.press:hover{background:#fff8ea}.press:active{background:var(--bone-dim)}
+.press:disabled{cursor:not-allowed;background:none;color:var(--bone-dim);border-color:var(--quiet)}
+#press{width:100%;margin-top:14px}
+#mine b{font:400 1.5rem/1.25 var(--head)}#mine code{display:block;margin-top:4px;font:inherit;font-size:.9375rem;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums}#mine .copy{margin-left:-8px}
+#say{margin-top:12px}#say:empty,#rnote:empty,.proved:empty{display:none}
+#past{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--bone-dim)}#past .copy{margin-left:-8px;text-align:left}
+.proved{display:block;color:var(--bone)}
+#elsewhere{margin-top:14px}#elsewhere a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Receipts as a museum register: the number of the epoch is the object's number, the hash is its provenance */
+.register{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px;margin-top:104px}
+.register h2{margin-bottom:12px}#rnote{margin-top:12px}
+#rows{align-self:start;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+#rows li{border-top:1px solid var(--line)}#rows .none{padding:34px 0}
+#rows summary{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:0 20px;align-items:center;min-height:84px;padding:10px 0;list-style:none;cursor:pointer}
+#rows summary::-webkit-details-marker{display:none}
+#rows .num{font:400 3rem/1 var(--head);font-variant-numeric:lining-nums;color:var(--bone)}
+#rows .what b{display:block;font-weight:400;font-size:1.1875rem;line-height:1.35}#rows small{font-size:.9375rem;color:var(--bone-dim);font-variant-numeric:lining-nums tabular-nums}
+#rows .piece{color:var(--bone-dim);text-decoration:underline;text-decoration-color:var(--quiet);text-underline-offset:.3em}
+#rows summary:hover .piece{color:var(--bone)}
+#rows dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:0 0 6px 104px;font-size:1rem;font-variant-numeric:lining-nums tabular-nums}
+#rows dt{color:var(--bone-dim)}#rows dd{overflow-wrap:anywhere}
+#rows details a{display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px 104px}
+
+.claiming{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px;margin-top:96px}
+.claiming h2{margin-bottom:12px}
+.claim-body p{max-width:62ch}.claim-body p+p{margin-top:14px}.claim-body .press{margin-top:18px}
+#gifts{margin:16px 0 0;padding:0;list-style:none;max-width:620px;border-bottom:1px solid var(--line)}
+#gifts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:14px 0;border-top:1px solid var(--line)}#gifts b{font-weight:400}
+
+@media(max-width:980px){
+  .turn{grid-template-columns:minmax(0,1fr);gap:18px}.clock{order:0}.side{max-width:560px}
+  .register,.claiming{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .app{padding-top:20px;padding-bottom:64px}
+  .turn{gap:14px}.turn h1{font-size:2.125rem}.turn .lead{margin-top:8px;font-size:1.0625rem}
+  .screen{margin:0 calc(var(--edge)*-1);border-width:1px 0}
+  #digits{font-size:3rem}
+  #cut text{font-size:120px}#cut .open path{stroke-width:9}#gold path{stroke-width:12}
+  .register,.claiming{margin-top:64px}
+  #rows summary{grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px}#rows .num{font-size:2.25rem}#rows .what b{font-size:1.0625rem}
+  #rows dl{grid-template-columns:minmax(0,1fr);gap:0;margin-left:0}#rows dd{margin-bottom:8px}#rows details a{margin-left:0}
+  .claim-body .press{width:100%}
+}
